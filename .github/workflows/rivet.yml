@@ -1,0 +1,25 @@
+name: rivet
+on:
+  workflow_dispatch:
+  push:
+    paths: ["rivet/**", ".github/workflows/rivet.yml"]
+permissions:
+  contents: read
+jobs:
+  quickstart:
+    name: ${{ matrix.variant }} (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: [22, 24]
+        variant: [as-written, module]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: bash rivet/run.sh ${{ matrix.variant }}
+        shell: bash
