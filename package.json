@@ -1,0 +1,25 @@
+{
+  "name": "docs-checks",
+  "version": "0.1.0",
+  "description": "Type-checks the TypeScript and JavaScript examples in developer docs against the latest published npm packages.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:Mursha3/docs-checks",
+  "bin": {
+    "docs-checks": "bin/docs-checks.mjs"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "typescript": "~5.9.3"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
