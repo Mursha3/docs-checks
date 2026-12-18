@@ -1,0 +1,42 @@
+name: docs check
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'docs-check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node .github/scripts/issue-check.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: |
+            report.md
+            report.json
+  # A separate job holds the right to write, so the job that installs packages never has it.
+  comment:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: report
+      - run: gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file report.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
