@@ -1,0 +1,23 @@
+name: Free docs check
+description: Give a docs link and get a list of code examples that do not match your latest npm release.
+title: "Docs check: "
+labels: ["docs-check"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The check runs by itself and answers in this issue, usually within 5 minutes. It reads TypeScript and JavaScript examples and compares them with the types in your latest npm release. Nothing is executed. The result is public, like this issue.
+  - type: input
+    id: docs
+    attributes:
+      label: Docs link
+      description: Your docs address. The check looks for `llms-full.txt` or `llms.txt` there. A direct link to a `.txt` or `.md` file also works.
+      placeholder: https://docs.example.com
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: npm package
+      description: Optional. Without it the check takes the packages of your brand from the examples. For more than one, put a space between the names.
+      placeholder: "@example/sdk"
