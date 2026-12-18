@@ -6,7 +6,7 @@
 npx github:Mursha3/docs-checks https://docs.example.com
 ```
 
-No install in your project, no config, no access to your repo. Or let it run here: **[open a free docs check](../../issues/new?template=docs-check.yml)**, paste the link, and the answer comes in the issue, usually within 5 minutes.
+No install in your project, no config, no access to your repo. Or let it run here: **[open a free docs check](../../issues/new?template=docs-check.yml)**, paste the link, and the answer comes in the issue, usually within 5 minutes. Here is [a sample answer](../../issues/1).
 
 ## What it does
 
