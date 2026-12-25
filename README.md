@@ -58,18 +58,6 @@ jobs:
 - It sees what the types say. Wrong text, wrong values and server errors need a person and a test run.
 - A finding can be a gap in the types and not in the docs. If a line is wrong, [open an issue](../../issues/new) and the check will be fixed.
 
-## If you want it fixed
-
-The check is free and stays free. Three things are paid:
-
-| | What you get | Price |
-| --- | --- | --- |
-| **Docs fix** | Every line from your report corrected in one pull request, up to 100 lines. Each example is compiled against your current release. | **$250**, paid after you review it |
-| **Docs + Agent Check** | Up to 400 examples type-checked and up to 40 of them run, plus the log of a coding agent that follows your quickstart from an empty folder. Error list with priorities and 3 fixes as PRs. If we find nothing new that matters, you pay nothing. | **$250**, paid after delivery |
-| **Release Check** | The check after each release, up to 4 a month, with a short report and one fix as a PR. For teams that had one of the two above. | **$200 a month** |
-
-Pay by card or in USDC on Solana. To order, say so in your docs check issue or [open a new one](../../issues/new?title=Docs%20fix). Earlier work, with links to the merged fixes: [github.com/Mursha3](https://github.com/Mursha3).
-
 ## Public runs
 
 Some quickstarts are also run from an empty folder on clean machines, with public logs.
